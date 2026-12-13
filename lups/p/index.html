@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lups part'ı — HaDev</title>
+<meta name="title-tr" content="Lups part'ı — HaDev">
+<meta name="title-en" content="Lups part — HaDev">
+<meta name="description" content="Biri sana bir Lups part'ı gönderdi. Someone sent you a Lups part.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#111114">
+<link rel="icon" href="/assets/hadev.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js"></script>
+<style>
+  .part { max-width: 520px; margin: 0 auto; padding: 56px 0 72px; text-align: center; }
+  .part h1 { font-size: clamp(1.8rem, 6vw, 2.4rem); }
+  .part .lead { color: var(--ink-2); margin: 14px auto 26px; max-width: 42ch; }
+  .code { display: inline-block; font: 700 1.25rem/1.2 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+          letter-spacing: .06em; padding: 12px 18px; border: 1px solid var(--line); border-radius: 12px;
+          background: var(--surface); margin-bottom: 26px; word-break: break-all; }
+  .part .actions { justify-content: center; }
+  .note { color: var(--muted); font-size: .92rem; margin-top: 28px; }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><img class="mark" src="/assets/hadev.svg" alt="">HaDev</a>
+  <nav><div class="lang" role="group" aria-label="Dil / Language">
+    <button type="button" data-set="tr" aria-pressed="true">TR</button>
+    <button type="button" data-set="en" aria-pressed="false">EN</button>
+  </div></nav>
+</div></header>
+
+<main><div class="wrap"><section class="part">
+  <h1><span data-l="tr">Sana bir Lups part'ı geldi</span><span data-l="en">Someone sent you a Lups part</span></h1>
+  <p class="lead">
+    <span data-l="tr">Lups'ta her part telefonda, bu koddan aynen yeniden oluşur. İnternet ya da indirme gerekmez.</span>
+    <span data-l="en">In Lups every part is rebuilt on the phone from this code. No internet or download needed.</span>
+  </p>
+  <div class="code" id="code">…</div>
+  <div class="actions">
+    <a class="btn primary" id="open" href="#"><span data-l="tr">Lups'ta aç</span><span data-l="en">Open in Lups</span></a>
+  </div>
+  <p class="note">
+    <span data-l="tr">Lups yüklü değilse: uygulama yakında Google Play'de. Şimdilik test sürümünü kullananlar açabilir.</span>
+    <span data-l="en">If Lups is not installed: the app is coming to Google Play soon. For now, test users can open it.</span>
+  </p>
+</section></div></main>
+
+<script>
+// Kod yalnızca izin verilen karakterlerle gösterilir; sayfa hiçbir yere istek göndermez.
+(function () {
+  var m = location.search.match(/[?&]k=([0-9A-Za-z-]{4,80})/);
+  var code = m ? m[1].toUpperCase() : '';
+  var el = document.getElementById('code');
+  var btn = document.getElementById('open');
+  if (!code) {
+    el.textContent = '—';
+    btn.classList.add('disabled');
+    return;
+  }
+  el.textContent = code;
+  var back = location.origin + location.pathname + '?k=' + code + '&n=1';
+  var intent = 'intent://p/?k=' + code + '#Intent;scheme=lups;package=com.hadev.lups;' +
+    'S.browser_fallback_url=' + encodeURIComponent(back) + ';end';
+  var android = /Android/i.test(navigator.userAgent);
+  btn.href = android ? intent : 'lups://p/?k=' + code;
+  if (android && !/[?&]n=1/.test(location.search)) {
+    setTimeout(function () { location.href = intent; }, 250);
+  }
+})();
+</script>
+</body>
+</html>

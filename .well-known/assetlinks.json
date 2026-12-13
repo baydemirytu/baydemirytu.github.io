@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.hadev.lups",
+      "sha256_cert_fingerprints": [
+        "9D:31:BD:C3:92:84:DE:48:F0:3E:66:A6:1C:D4:5A:66:EF:AD:71:82:D5:B6:9B:C0:56:FA:0B:1B:E2:1D:EF:48"
+      ]
+    }
+  }
+]
