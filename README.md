@@ -3,7 +3,7 @@
 HaDev'in web sitesi: https://baydemirytu.github.io
 
 - `index.html` — ana sayfa (uygulama listesi, iletişim)
-- `aile-agaci/` — Aile Ağacı uygulama sayfası ve gizlilik politikası (`privacy.html`, Play Console'a verilen adres)
+- `aile-agaci/` — Aile Ağacı uygulama sayfası, gizlilik politikası (`privacy.html`, Play Console'a verilen adres) ve kullanım koşulları (`terms.html`)
 - `kartela/` — Kartela uygulama sayfası, gizlilik politikası (`privacy.html`, Play Console'a verilecek adres) ve kullanım koşulları (`terms.html`)
 - `assets/` — ortak stil (`site.css`), dil seçici (`site.js`), simgeler
 - `app-ads.txt` — AdMob yayıncı kimliği alınınca kökte eklenecek
